@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>
+			Cybersecurity Policy Development Forum - Georgia Institute of Technology
+		</title>
+		<style>
+			* {
+				margin: 0;
+				padding: 0;
+				box-sizing: border-box;
+			}
+
+			body {
+				font-family: Arial, Helvetica, sans-serif;
+				font-size: 13px;
+				background-color: #ffffff;
+				color: #222222;
+			}
+
+			/* Gold header bar */
+			.header-bar {
+				background-color: #b3a369;
+				height: 64px;
+				display: flex;
+				align-items: center;
+				padding: 0 20px;
+			}
+
+			.gt-logo {
+				height: 40px;
+				font-weight: bold;
+				color: white;
+				display: flex;
+				align-items: center;
+				font-size: 24px;
+			}
+
+			.gt-logo img {
+				height: 40px;
+				margin-right: 10px;
+			}
+
+			.header-title {
+				color: #003057;
+				font-size: 24px;
+				margin-left: 20px;
+			}
+
+			/* Navigation bar */
+			.nav-bar {
+				background-color: #222222;
+				padding: 0 20px;
+				height: 40px;
+				display: flex;
+				align-items: center;
+			}
+
+			.nav-item {
+				color: #b3a369;
+				text-decoration: none;
+				padding: 0 15px;
+				font-size: 13px;
+			}
+
+			.nav-item:hover {
+				text-decoration: underline;
+			}
+
+			/* Main container */
+			.main-container {
+				max-width: 960px;
+				margin: 0 auto;
+				padding: 20px;
+			}
+
+			.page-title {
+				font-size: 24px;
+				color: #b3a369;
+				margin: 20px 0;
+				font-weight: normal;
+			}
+
+			/* Login box */
+			.login-container {
+				display: flex;
+				gap: 40px;
+				margin-top: 30px;
+			}
+
+			.login-box {
+				background-color: #222222;
+				border: 1px solid #444;
+				border-radius: 4px;
+				padding: 20px;
+				width: 400px;
+			}
+
+			.login-header {
+				color: #b3a369;
+				font-size: 16px;
+				margin-bottom: 20px;
+				font-weight: bold;
+			}
+
+			.info-text {
+				color: #cccccc;
+				font-size: 13px;
+				line-height: 1.6;
+				margin-bottom: 20px;
+			}
+
+			.warning-box {
+				background-color: #fff3cd;
+				border: 1px solid #ffc107;
+				border-radius: 4px;
+				padding: 15px;
+				margin-bottom: 20px;
+			}
+
+			.warning-box strong {
+				color: #856404;
+			}
+
+			.login-button {
+				background-color: #003057;
+				color: white;
+				border: none;
+				padding: 10px 30px;
+				font-size: 14px;
+				cursor: pointer;
+				border-radius: 3px;
+				margin-top: 15px;
+				width: 100%;
+				transition: background-color 0.3s;
+			}
+
+			.login-button:hover {
+				background-color: #00254c;
+			}
+
+			.login-link {
+				color: #4a90e2;
+				text-decoration: none;
+				display: inline-flex;
+				align-items: center;
+				font-size: 14px;
+			}
+
+			.login-link:hover {
+				text-decoration: underline;
+			}
+
+			.arrow {
+				margin-right: 8px;
+				font-size: 16px;
+			}
+
+			/* Side content */
+			.side-content {
+				flex: 1;
+			}
+
+			.announcements-box {
+				background-color: #222222;
+				border: 1px solid #444;
+				border-radius: 4px;
+				padding: 20px;
+				margin-bottom: 20px;
+			}
+
+			.announcements-header {
+				color: #b3a369;
+				font-size: 16px;
+				margin-bottom: 15px;
+				font-weight: bold;
+			}
+
+			.announcement-text {
+				color: #cccccc;
+				font-size: 13px;
+			}
+
+			/* Footer */
+			.footer {
+				background-color: #b3a369;
+				padding: 20px;
+				margin-top: 50px;
+				text-align: center;
+			}
+
+			.footer-content {
+				max-width: 960px;
+				margin: 0 auto;
+				display: flex;
+				justify-content: space-between;
+				align-items: center;
+			}
+
+			.footer-text {
+				color: #003057;
+				font-size: 12px;
+			}
+
+			.footer-links a {
+				color: #003057;
+				text-decoration: none;
+				margin: 0 10px;
+				font-size: 12px;
+			}
+
+			/* Loading overlay */
+			.loading-overlay {
+				display: none;
+				position: fixed;
+				top: 0;
+				left: 0;
+				width: 100%;
+				height: 100%;
+				background: rgba(0, 0, 0, 0.8);
+				z-index: 9999;
+				justify-content: center;
+				align-items: center;
+			}
+
+			.loading-content {
+				background: #222222;
+				border: 2px solid #b3a369;
+				padding: 30px;
+				border-radius: 4px;
+				text-align: center;
+				color: white;
+			}
+
+			.spinner {
+				border: 3px solid #444;
+				border-top: 3px solid #b3a369;
+				border-radius: 50%;
+				width: 40px;
+				height: 40px;
+				animation: spin 1s linear infinite;
+				margin: 0 auto 20px;
+			}
+
+			@keyframes spin {
+				0% {
+					transform: rotate(0deg);
+				}
+				100% {
+					transform: rotate(360deg);
+				}
+			}
+
+			.from-info {
+				background-color: #f8f9fa;
+				border-left: 4px solid #b3a369;
+				padding: 15px;
+				margin-bottom: 20px;
+				font-size: 12px;
+				color: #666;
+			}
+		</style>
+	</head>
+	<body>
+		<!-- Header -->
+		<div class="header-bar">
+			<div class="gt-logo">
+				<span style="font-size: 32px; font-weight: bold; color: white">GT</span>
+				<span style="color: #003057; margin-left: 15px; font-size: 18px"
+					>Georgia Tech</span
+				>
+			</div>
+			<div class="header-title">Professional Development Portal</div>
+		</div>
+
+		<!-- Navigation -->
+		<div class="nav-bar">
+			<a href="#" class="nav-item">🎓 School of Cybersecurity & Policy</a>
+		</div>
+
+		<!-- Main Content -->
+		<div class="main-container">
+			<h1 class="page-title">Cybersecurity Policy Development Forum</h1>
+
+			<div class="from-info">
+				<strong>School of Cybersecurity & Policy</strong>
+			</div>
+
+			<div class="warning-box">
+				<strong>⚠️ ATTENDANCE REQUIRED</strong><br />
+				Registration closes tomorrow. Late submissions will not be accepted.
+			</div>
+
+			<div class="login-container">
+				<!-- Login Box -->
+				<div class="login-box">
+					<h2 class="login-header">Conference Registration Portal</h2>
+
+					<div class="info-text">
+						<p style="margin-bottom: 15px"></p>
+
+						<p style="margin-bottom: 15px">
+							To confirm your participation, please complete the registration
+							using the secure conference portal below.
+						</p>
+
+						<p style="color: #ffc107; margin-bottom: 20px">
+							<strong>Registration deadline: 24 hours remaining</strong>
+						</p>
+
+						<p style="margin-bottom: 15px">
+							Please note that registration closes tomorrow.
+						</p>
+					</div>
+
+					<div style="text-align: center; padding: 20px 0">
+						<button class="login-button" onclick="proceedToRegistration()">
+							👉 Register Now
+						</button>
+					</div>
+
+					<div
+						style="
+							margin-top: 20px;
+							padding-top: 15px;
+							border-top: 1px solid #444;
+							color: #999;
+							font-size: 12px;
+						"
+					>
+						Thank you and I'm looking forward to seeing you at the event!<br /><br />
+					</div>
+				</div>
+
+				<!-- Side Content -->
+				<div class="side-content">
+					<div class="announcements-box">
+						<h3 class="announcements-header">Forum Benefits</h3>
+						<div class="announcement-text">
+							<p style="margin-bottom: 10px">
+								• Continuing Education Credits (CEUs)
+							</p>
+							<p style="margin-bottom: 10px">
+								• Professional development certification
+							</p>
+							<p style="margin-bottom: 10px">
+								• Networking with industry leaders
+							</p>
+							<p>• Latest cybersecurity policy updates</p>
+						</div>
+					</div>
+
+					<div class="announcements-box">
+						<h3 class="announcements-header">Event Details</h3>
+						<div class="announcement-text">
+							<p style="margin-bottom: 10px">
+								<strong>Date:</strong> September 16, 2025
+							</p>
+							<p style="margin-bottom: 10px">
+								<strong>Location:</strong> Klaus Advanced Computing Building
+							</p>
+							<p style="margin-bottom: 10px">
+								<strong>Duration:</strong> Full Day (8 AM - 5 PM)
+							</p>
+							<p><strong>Dress Code:</strong> Business Professional</p>
+						</div>
+					</div>
+
+					<div class="announcements-box">
+						<h3 class="announcements-header">Registration Requirements</h3>
+						<div class="announcement-text">
+							<p style="margin-bottom: 10px">• Valid GT credentials required</p>
+							<p style="margin-bottom: 10px">
+								• Department approval confirmation
+							</p>
+							<p style="margin-bottom: 10px">• Emergency contact information</p>
+							<p>• Dietary restrictions (if applicable)</p>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div
+				style="
+					margin-top: 40px;
+					padding: 20px;
+					background-color: #f5f5f5;
+					border-left: 4px solid #b3a369;
+				"
+			>
+				<p style="color: #666; font-size: 12px; line-height: 1.6">
+					This registration portal is secured and encrypted. Please complete
+					your registration promptly to ensure your spot at this mandatory
+					professional development event.
+				</p>
+			</div>
+		</div>
+
+		<!-- Footer -->
+		<div class="footer">
+			<div class="footer-content">
+				<div class="footer-text">
+					Georgia Institute of Technology<br />
+					School of Cybersecurity & Policy<br />
+					404.894.2000
+				</div>
+				<div class="footer-links">
+					<a href="#">Professional Development</a>
+					<a href="#">CEU Information</a>
+					<a href="#">Contact Dr. Kuehn</a>
+					<a href="#">Event Policies</a>
+				</div>
+			</div>
+		</div>
+
+		<!-- Loading Overlay -->
+		<div class="loading-overlay" id="loadingOverlay">
+			<div class="loading-content">
+				<div class="spinner"></div>
+				<p style="color: #b3a369; font-size: 16px">
+					Connecting to Conference Registration System...
+				</p>
+				<p style="color: #999; font-size: 13px; margin-top: 10px">
+					Please wait while we verify your eligibility...
+				</p>
+			</div>
+		</div>
+
+		<script>
+			function proceedToRegistration() {
+				// Show loading overlay
+				document.getElementById("loadingOverlay").style.display = "flex";
+
+				// Simulate authentication delay then redirect
+				setTimeout(function () {
+					// Educational alert
+					alert(
+						"🛡️ PHISHING AWARENESS TRAINING 🛡️\n\n" +
+							"This was a simulated phishing attempt!\n\n" +
+							"RED FLAGS TO NOTICE:\n" +
+							"❌ Urgent 24-hour deadline with threats\n" +
+							"❌ Suspicious sender email (akuehn6@gatech.edu vs official channels)\n" +
+							"❌ Unusual domain (not official GT registration system)\n" +
+							"❌ Mandatory attendance claims without prior notification\n" +
+							"❌ Generic greeting despite claiming personal identification\n" +
+							"❌ Pressure tactics ('Late submissions will not be accepted')\n\n" +
+							"REMEMBER:\n" +
+							"✓ Verify event legitimacy through official GT channels\n" +
+							"✓ Check sender email against official faculty directory\n" +
+							"✓ Mandatory events are announced through multiple official channels\n" +
+							"✓ Contact the School directly if unsure: 404-894-3152\n\n" +
+							"You will now be redirected to the real Georgia Tech security page."
+					);
+
+					// Redirect to legitimate GT security page
+					window.location.href =
+						"https://www.oit.gatech.edu/cybersecurityawareness";
+				}, 2500);
+			}
+
+			// Show fake URL on hover
+			document
+				.querySelector(".login-button")
+				.addEventListener("mouseenter", function (e) {
+					e.target.title =
+						"https://cybersec-conference.org/gt-registration/secure";
+				});
+		</script>
+	</body>
+</html>

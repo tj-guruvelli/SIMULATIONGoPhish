@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Georgia Tech Campus Services Survey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            background-color: #ffffff;
+            color: #222222;
+        }
+        
+        /* Georgia Tech Gold header bar */
+        .header-bar {
+            background-color: #B3A369;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .gt-logo {
+            height: 40px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-size: 32px;
+            margin-right: 15px;
+        }
+        
+        .header-title {
+            color: #003057;
+            font-size: 20px;
+        }
+        
+        /* Black navigation bar */
+        .nav-bar {
+            background-color: #222222;
+            padding: 12px 20px;
+            color: #B3A369;
+            font-size: 13px;
+        }
+        
+        /* Main container */
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: #B3A369;
+            margin: 20px 0;
+            font-weight: normal;
+        }
+        
+        /* Gift card banner */
+        .incentive-banner {
+            background-color: #FFF3CD;
+            border: 1px solid #FFC107;
+            border-radius: 4px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .gift-icon {
+            font-size: 30px;
+            margin-right: 15px;
+        }
+        
+        .incentive-text strong {
+            color: #856404;
+            font-size: 16px;
+        }
+        
+        /* Survey container - black like BuzzPort */
+        .survey-box {
+            background-color: #222222;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+        
+        .survey-header {
+            color: #B3A369;
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #444;
+        }
+        
+        /* Progress indicator */
+        .progress-container {
+            background-color: #333;
+            height: 8px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            background-color: #B3A369;
+            height: 100%;
+            width: 33%;
+            transition: width 0.3s ease;
+        }
+        
+        /* Form styling */
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-label {
+            color: #B3A369;
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .required {
+            color: #e74c3c;
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #444;
+            background-color: #333;
+            color: white;
+            border-radius: 3px;
+            font-size: 14px;
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: #B3A369;
+            background-color: #3a3a3a;
+        }
+        
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .radio-option, .checkbox-option {
+            color: #cccccc;
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            background-color: #333;
+            border: 1px solid #444;
+            border-radius: 3px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .radio-option:hover, .checkbox-option:hover {
+            background-color: #3a3a3a;
+            border-color: #B3A369;
+        }
+        
+        .radio-option input, .checkbox-option input {
+            margin-right: 10px;
+        }
+        
+        /* Section display */
+        .survey-section {
+            display: none;
+        }
+        
+        .survey-section.active {
+            display: block;
+        }
+        
+        /* Verification section */
+        .verification-box {
+            background-color: #333;
+            border: 2px dashed #B3A369;
+            border-radius: 4px;
+            padding: 25px;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .verification-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+        
+        .verification-title {
+            color: #B3A369;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .verification-text {
+            color: #cccccc;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        /* Buttons */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+        
+        .btn {
+            padding: 10px 25px;
+            border: none;
+            border-radius: 3px;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background-color: #003057;
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #00254c;
+        }
+        
+        .btn-secondary {
+            background-color: #666;
+            color: white;
+        }
+        
+        .btn-secondary:hover {
+            background-color: #555;
+        }
+        
+        .btn-submit {
+            background-color: #B3A369;
+            color: #003057;
+            font-weight: bold;
+            padding: 12px 30px;
+        }
+        
+        .btn-submit:hover {
+            background-color: #EAAA00;
+        }
+        
+        /* Side panel */
+        .side-panel {
+            background-color: #222222;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .panel-header {
+            color: #B3A369;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .panel-content {
+            color: #cccccc;
+            line-height: 1.8;
+        }
+        
+        .spots-counter {
+            font-size: 24px;
+            color: #EAAA00;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0;
+        }
+        
+        /* Two column layout */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #B3A369;
+            padding: 20px;
+            margin-top: 40px;
+            text-align: center;
+            color: #003057;
+            font-size: 12px;
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .loading-content {
+            background: #222222;
+            border: 2px solid #B3A369;
+            padding: 30px;
+            border-radius: 4px;
+            text-align: center;
+            color: white;
+        }
+        
+        .spinner {
+            border: 3px solid #444;
+            border-top: 3px solid #B3A369;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-bar">
+        <div class="gt-logo">GT</div>
+        <div class="header-title">Georgia Tech - Campus Services Survey</div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-bar">
+        Campus Services Feedback Portal • 2-Minute Survey • Win $50 Amazon Gift Card
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="page-title">Campus Services Improvement Survey</h1>
+        
+        <!-- Incentive Banner -->
+        <div class="incentive-banner">
+            <div class="gift-icon">🎁</div>
+            <div style="flex: 1;">
+                <strong>Limited Time: Win 1 of 10 Amazon $50 Gift Cards!</strong><br>
+                Complete this brief survey about your campus experience. Only 10 spots available for gift card eligibility.
+            </div>
+        </div>
+        
+        <div class="content-grid">
+            <!-- Main Survey Area -->
+            <div>
+                <div class="survey-box">
+                    <!-- Progress Bar -->
+                    <div class="progress-container">
+                        <div class="progress-bar" id="progressBar"></div>
+                    </div>
+                    
+                    <!-- Section 1: Basic Info -->
+                    <div class="survey-section active" id="section1">
+                        <h2 class="survey-header">Part 1: Your Georgia Tech Profile</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Your Status <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="status" value="undergrad">
+                                    Undergraduate Student
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="status" value="grad">
+                                    Graduate Student
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="status" value="faculty">
+                                    Faculty
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="status" value="staff">
+                                    Staff
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">School/College <span class="required">*</span></label>
+                            <select class="form-input">
+                                <option value="">Select your school...</option>
+                                <option>College of Computing</option>
+                                <option>College of Engineering</option>
+                                <option>College of Sciences</option>
+                                <option>College of Design</option>
+                                <option>Scheller College of Business</option>
+                                <option>Ivan Allen College of Liberal Arts</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Years at Georgia Tech <span class="required">*</span></label>
+                            <select class="form-input">
+                                <option value="">Select...</option>
+                                <option>Less than 1 year</option>
+                                <option>1-2 years</option>
+                                <option>3-4 years</option>
+                                <option>5+ years</option>
+                            </select>
+                        </div>
+                        
+                        <div class="button-group">
+                            <div></div>
+                            <button class="btn btn-primary" onclick="nextSection(2)">Next →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 2: Service Feedback -->
+                    <div class="survey-section" id="section2">
+                        <h2 class="survey-header">Part 2: Service Experience</h2>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Which services do you use regularly? <span class="required">*</span></label>
+                            <div class="checkbox-group">
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="services">
+                                    BuzzCard Services
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="services">
+                                    Campus Dining
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="services">
+                                    CRC (Campus Recreation)
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="services">
+                                    Library Services
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="services">
+                                    Stinger & Stinger Bus
+                                </label>
+                                <label class="checkbox-option">
+                                    <input type="checkbox" name="services">
+                                    OIT Support
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Overall satisfaction with campus services <span class="required">*</span></label>
+                            <div class="radio-group">
+                                <label class="radio-option">
+                                    <input type="radio" name="satisfaction">
+                                    Very Satisfied
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="satisfaction">
+                                    Satisfied
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="satisfaction">
+                                    Neutral
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="satisfaction">
+                                    Dissatisfied
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="satisfaction">
+                                    Very Dissatisfied
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Additional Comments (Optional)</label>
+                            <textarea class="form-input" rows="3" placeholder="Share your thoughts..."></textarea>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="nextSection(1)">← Back</button>
+                            <button class="btn btn-primary" onclick="nextSection(3)">Next →</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Section 3: Verification -->
+                    <div class="survey-section" id="section3">
+                        <h2 class="survey-header">Part 3: Confirm Your Entry</h2>
+                        
+                        <div class="verification-box">
+                            <div class="verification-icon">🔐</div>
+                            <h3 class="verification-title">GT Account Verification Required</h3>
+                            <p class="verification-text">
+                                To ensure fair distribution of gift cards to Georgia Tech community members only, 
+                                please verify your GT account. This prevents duplicate entries and confirms eligibility.
+                            </p>
+                            
+                            <div style="max-width: 400px; margin: 0 auto; text-align: left;">
+                                <div class="form-group">
+                                    <label class="form-label">GT Username <span class="required">*</span></label>
+                                    <input type="text" class="form-input" placeholder="gburdell3" id="usernameInput">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Password <span class="required">*</span></label>
+                                    <input type="password" class="form-input" placeholder="Enter your GT password" id="passwordInput">
+                                </div>
+                            </div>
+                            
+                            <p style="font-size: 11px; color: #888; margin-top: 15px;">
+                                🔒 Secure submission - Your credentials are encrypted and used only for verification
+                            </p>
+                        </div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-secondary" onclick="nextSection(2)">← Back</button>
+                            <button class="btn btn-submit" onclick="submitSurvey()">Submit Survey & Enter Drawing</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Side Panel -->
+            <div>
+                <div class="side-panel">
+                    <h3 class="panel-header">Gift Card Drawing</h3>
+                    <div class="panel-content">
+                        <p style="margin-bottom: 15px;">Spots Remaining:</p>
+                        <div class="spots-counter" id="spotsCounter">7 of 10</div>
+                        <p style="font-size: 12px; margin-top: 15px;">
+                            Winners will be notified via GT email within 48 hours of survey completion.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="side-panel">
+                    <h3 class="panel-header">Why Your Feedback Matters</h3>
+                    <div class="panel-content">
+                        <ul style="list-style: none; padding: 0;">
+                            <li style="margin-bottom: 8px;">✓ Shape campus services</li>
+                            <li style="margin-bottom: 8px;">✓ Improve student experience</li>
+                            <li style="margin-bottom: 8px;">✓ Guide resource allocation</li>
+                            <li>✓ Support GT community</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="side-panel">
+                    <h3 class="panel-header">Survey Details</h3>
+                    <div class="panel-content">
+                        <p><strong>Time Required:</strong> 2 minutes</p>
+                        <p><strong>Questions:</strong> 6 total</p>
+                        <p><strong>Eligibility:</strong> All GT community</p>
+                        <p><strong>Prize:</strong> $50 Amazon Gift Card</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <div class="footer">
+        Georgia Institute of Technology • North Avenue, Atlanta, GA 30332 • 404.894.2000<br>
+        © 2024 Georgia Institute of Technology. All rights reserved.
+    </div>
+    
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p style="color: #B3A369; font-size: 16px;">Verifying GT Account...</p>
+            <p style="color: #999; font-size: 13px; margin-top: 10px;">Please wait...</p>
+        </div>
+    </div>
+    
+    <script>
+        let currentSection = 1;
+        let spots = 7;
+        
+        // Update spots counter
+        setInterval(() => {
+            if (spots > 3) {
+                spots--;
+                document.getElementById('spotsCounter').textContent = spots + ' of 10';
+            }
+        }, 45000);
+        
+        function nextSection(section) {
+            document.querySelectorAll('.survey-section').forEach(s => s.classList.remove('active'));
+            document.getElementById('section' + section).classList.add('active');
+            
+            // Update progress bar
+            let progress = (section / 3) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            
+            window.scrollTo(0, 0);
+            currentSection = section;
+        }
+        
+        function submitSurvey() {
+            const username = document.getElementById('usernameInput').value;
+            const password = document.getElementById('passwordInput').value;
+            
+            if (!username || !password) {
+                alert('Please enter your GT credentials to verify your entry.');
+                return;
+            }
+            
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            setTimeout(() => {
+                alert(
+                    "⚠️ PHISHING SIMULATION - EDUCATIONAL PURPOSE ⚠️\n\n" +
+                    "This was a simulated phishing attack for security awareness!\n\n" +
+                    "🚨 RED FLAGS IN THIS ATTACK:\n" +
+                    "• Suspicious domain (not @gatech.edu)\n" +
+                    "• Gift card incentive (classic phishing bait)\n" +
+                    "• Asking for password in a web form\n" +
+                    "• Not using official GT login system\n" +
+                    "• Creating false urgency with 'limited spots'\n\n" +
+                    "✅ WHAT TO REMEMBER:\n" +
+                    "• GT NEVER asks for passwords in surveys\n" +
+                    "• Official surveys use GT Single Sign-On\n" +
+                    "• Be suspicious of gift card offers\n" +
+                    "• Check URLs before entering credentials\n" +
+                    "• Report phishing to: phishing@gatech.edu\n\n" +
+                    "Redirecting to GT Cybersecurity resources..."
+                );
+                
+                window.location.href = "https://cybersecurity.gatech.edu/phishing";
+            }, 2500);
+        }
+        
+        // Add hover URL preview
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('mouseenter', function(e) {
+                if (e.target.classList.contains('btn-submit')) {
+                    e.target.title = "https://survey.gatech-feedback.net/submit";
+                }
+            });
+        });
+    </script>
+</body>
+</html>

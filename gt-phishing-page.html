@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BuzzPort Login - Georgia Institute of Technology</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            font-size: 13px;
+            background-color: #ffffff;
+            color: #222222;
+        }
+        
+        /* Gold header bar */
+        .header-bar {
+            background-color: #B3A369;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .gt-logo {
+            height: 40px;
+            font-weight: bold;
+            color: white;
+            display: flex;
+            align-items: center;
+            font-size: 24px;
+        }
+        
+        .gt-logo img {
+            height: 40px;
+            margin-right: 10px;
+        }
+        
+        .header-title {
+            color: #003057;
+            font-size: 24px;
+            margin-left: 20px;
+        }
+        
+        /* Navigation bar */
+        .nav-bar {
+            background-color: #222222;
+            padding: 0 20px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-item {
+            color: #B3A369;
+            text-decoration: none;
+            padding: 0 15px;
+            font-size: 13px;
+        }
+        
+        .nav-item:hover {
+            text-decoration: underline;
+        }
+        
+        /* Main container */
+        .main-container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .page-title {
+            font-size: 24px;
+            color: #B3A369;
+            margin: 20px 0;
+            font-weight: normal;
+        }
+        
+        /* Login box */
+        .login-container {
+            display: flex;
+            gap: 40px;
+            margin-top: 30px;
+        }
+        
+        .login-box {
+            background-color: #222222;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 20px;
+            width: 400px;
+        }
+        
+        .login-header {
+            color: #B3A369;
+            font-size: 16px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .info-text {
+            color: #cccccc;
+            font-size: 13px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .warning-box {
+            background-color: #FFF3CD;
+            border: 1px solid #FFC107;
+            border-radius: 4px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .warning-box strong {
+            color: #856404;
+        }
+        
+        .login-button {
+            background-color: #003057;
+            color: white;
+            border: none;
+            padding: 10px 30px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 3px;
+            margin-top: 15px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .login-button:hover {
+            background-color: #00254c;
+        }
+        
+        .login-link {
+            color: #4A90E2;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .login-link:hover {
+            text-decoration: underline;
+        }
+        
+        .arrow {
+            margin-right: 8px;
+            font-size: 16px;
+        }
+        
+        /* Side content */
+        .side-content {
+            flex: 1;
+        }
+        
+        .announcements-box {
+            background-color: #222222;
+            border: 1px solid #444;
+            border-radius: 4px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .announcements-header {
+            color: #B3A369;
+            font-size: 16px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+        
+        .announcement-text {
+            color: #cccccc;
+            font-size: 13px;
+        }
+        
+        /* Footer */
+        .footer {
+            background-color: #B3A369;
+            padding: 20px;
+            margin-top: 50px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .footer-text {
+            color: #003057;
+            font-size: 12px;
+        }
+        
+        .footer-links a {
+            color: #003057;
+            text-decoration: none;
+            margin: 0 10px;
+            font-size: 12px;
+        }
+        
+        /* Loading overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .loading-content {
+            background: #222222;
+            border: 2px solid #B3A369;
+            padding: 30px;
+            border-radius: 4px;
+            text-align: center;
+            color: white;
+        }
+        
+        .spinner {
+            border: 3px solid #444;
+            border-top: 3px solid #B3A369;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-bar">
+        <div class="gt-logo">
+            <span style="font-size: 32px; font-weight: bold; color: white;">GT</span>
+            <span style="color: #003057; margin-left: 15px; font-size: 18px;">Georgia Tech</span>
+        </div>
+        <div class="header-title">BuzzPort</div>
+    </div>
+    
+    <!-- Navigation -->
+    <div class="nav-bar">
+        <a href="#" class="nav-item">⚙ Institute Information</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-container">
+        <h1 class="page-title">BuzzPort - Security Compliance Update</h1>
+        
+        <div class="warning-box">
+            <strong>⚠️ URGENT: Security Policy Update Required</strong><br>
+            All Georgia Tech users must acknowledge the new Multi-Factor Authentication policy by September 10 to maintain account access.
+        </div>
+        
+        <div class="login-container">
+            <!-- Login Box -->
+            <div class="login-box">
+                <h2 class="login-header">Log In - Action Required</h2>
+                
+                <div class="info-text">
+                    <p style="margin-bottom: 15px;">Your account requires immediate attention to comply with the new University Security Policy Update.</p>
+                    
+                    <p style="margin-bottom: 15px;">This mandatory update affects all faculty, staff, and students. Failure to complete this process will result in account suspension.</p>
+                    
+                    <p style="color: #FFC107; margin-bottom: 20px;"><strong>Time remaining: 48 hours</strong></p>
+                </div>
+                
+                <div style="text-align: center; padding: 20px 0;">
+                    <button class="login-button" onclick="proceedToLogin()">
+                        <span class="arrow">➜</span> Log into BuzzPort to Continue
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Side Content -->
+            <div class="side-content">
+                <div class="announcements-box">
+                    <h3 class="announcements-header">Security Notice</h3>
+                    <div class="announcement-text">
+                        <p style="margin-bottom: 10px;">• New Multi-Factor Authentication requirement</p>
+                        <p style="margin-bottom: 10px;">• Enhanced password complexity rules</p>
+                        <p style="margin-bottom: 10px;">• Mandatory security training completion</p>
+                        <p>• Account verification required every 90 days</p>
+                    </div>
+                </div>
+                
+                <div class="announcements-box">
+                    <h3 class="announcements-header">Affected Systems</h3>
+                    <div class="announcement-text">
+                        <p style="margin-bottom: 10px;">• BuzzPort</p>
+                        <p style="margin-bottom: 10px;">• Canvas</p>
+                        <p style="margin-bottom: 10px;">• Office 365</p>
+                        <p>• GT Account Services</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div style="margin-top: 40px; padding: 20px; background-color: #f5f5f5; border-left: 4px solid #B3A369;">
+            <p style="color: #666; font-size: 12px; line-height: 1.6;">
+                Please bookmark this page only. Do not bookmark any pages beyond this point. URLs for subsequent pages are subject to change without notice.
+            </p>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-text">
+                Georgia Institute of Technology<br>
+                North Avenue, Atlanta, GA 30332<br>
+                404.894.2000
+            </div>
+            <div class="footer-links">
+                <a href="#">Emergency Information</a>
+                <a href="#">Legal & Privacy Information</a>
+                <a href="#">Accessibility</a>
+                <a href="#">Human Trafficking Notice</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay">
+        <div class="loading-content">
+            <div class="spinner"></div>
+            <p style="color: #B3A369; font-size: 16px;">Connecting to Georgia Tech Authentication...</p>
+            <p style="color: #999; font-size: 13px; margin-top: 10px;">Please wait while we verify your session...</p>
+        </div>
+    </div>
+
+    <script>
+        function proceedToLogin() {
+            // Show loading overlay
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            // Simulate authentication delay then redirect
+            setTimeout(function() {
+                // Educational alert
+                alert("🛡️ PHISHING AWARENESS TRAINING 🛡️\n\n" +
+                      "This was a simulated phishing attempt!\n\n" +
+                      "RED FLAGS TO NOTICE:\n" +
+                      "❌ Unusual urgency and threats (48-hour deadline)\n" +
+                      "❌ Generic security update request\n" +
+                      "❌ Suspicious URL (not login.gatech.edu)\n" +
+                      "❌ Request to 'verify' or 'update' account\n" +
+                      "❌ Threatening account suspension\n\n" +
+                      "REMEMBER:\n" +
+                      "✓ Georgia Tech will never threaten immediate account suspension\n" +
+                      "✓ Always verify URLs before entering credentials\n" +
+                      "✓ Contact OIT directly if unsure: 404-894-7173\n\n" +
+                      "You will now be redirected to the real Georgia Tech security page.");
+                
+                // Redirect to legitimate GT security page
+                window.location.href = "https://oit.gatech.edu/security";
+            }, 2500);
+        }
+        
+        // Show fake URL on hover
+        document.querySelector('.login-button').addEventListener('mouseenter', function(e) {
+            e.target.title = "https://buzzport-verify.georgia-tech.org/authenticate";
+        });
+    </script>
+</body>
+</html>
